@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write   # keepalive: re-enable this workflow via API
 
 # Opt every Node-based action into the Node 24 runtime. GitHub forces this
 # default in June 2026; setting it now silences the deprecation warning and
@@ -16,6 +17,13 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:
+  # GitHub disables scheduled workflows after 60 days without repo activity.
+  # This job re-enables the workflow through the API (no commits).
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: gautamkrishnar/keepalive-workflow@v2
+
   check-and-update:
     runs-on: ubuntu-latest
     steps:
