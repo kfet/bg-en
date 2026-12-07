@@ -22,7 +22,10 @@ jobs:
   keepalive:
     runs-on: ubuntu-latest
     steps:
-      - uses: gautamkrishnar/keepalive-workflow@v2
+      - name: Re-enable this workflow (resets the inactivity timer)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/check-data-update.yml/enable"
 
   check-and-update:
     runs-on: ubuntu-latest
